@@ -1,18 +1,18 @@
 {
     "name": "ffmpeg-h26x",
-    "version": "1.0.2",
-    "description": "ffmpeg H.261, H.263 and Sorenson H.263 decoder",
+    "version": "1.0.14",
+    "description": "H.261, H.263 and Sorenson H.263 decoder (FFmpeg)",
     "filters": [
-        "ffdec",
+        "h26xdec",
         "rfh263"
     ],
-    "help": "This is a reduced version of ffmpeg carrying the H.261, H.263 and Sorenson H.263 (FLV1) decoders only: the ITU-T video recommendations that predate MPEG-4 AVC, and the variant of H.263 that Flash Video shipped with.",
+    "help": "This filter decodes ITU-T H.261 and H.263, the video recommendations that predate MPEG-4 AVC, and Sorenson H.263 (FLV1), the variant that Flash Video shipped with, with a reduced FFmpeg build carrying these decoders only.",
     "support": [
         "video"
     ],
-    "sources": "https://bevara.ddns.net/sources/ffmpeg-h26x.accessor",
+    "sources": "https://github.com/Bevara/ffmpeg-h26x",
     "filter_source": {
-        "ffdec": "ff_dec-h26x.c",
+        "h26xdec": "dec_h26x.c",
         "rfh263": "reframe_h263.c"
     },
     "Format": [
@@ -25,6 +25,9 @@
         "h263": "canvas"
     },
     "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_minimal_1.0.8",
+        "mm_solver_minimal_1.0.9",
         "mm_solver_1.0.1",
         "mm_solver_1.0.2",
         "mm_solver_1.0.3",
@@ -35,20 +38,9 @@
         "mm_solver_1.0.8",
         "mm_solver_1.0.9",
         "mm_solver_1.0.17",
-        "mm_solver_1.0.18"
+        "mm_solver_1.0.18",
+        "mm_solver_1.0.19"
     ],
-    "runtime": {
-        "ffdec": {
-            "outputs": [
-                {
-                    "property": "GF_PROP_PID_PIXFMT",
-                    "format": [
-                        "GF_PIXEL_YUV"
-                    ]
-                }
-            ]
-        }
-    },
     "patents": {
         "status": "expired",
         "note": "H.261, H.263, Sorenson H.263",

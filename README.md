@@ -1,5 +1,17 @@
 # ffmpeg-h26x
-This filter decodes ITU-T H.261 and H.263 video using a reduced version of ffmpeg carrying those two decoders only.
+This filter decodes ITU-T H.261 and H.263, the video recommendations that predate MPEG-4 AVC, and Sorenson H.263 (FLV1), the variant that Flash Video shipped with, with a reduced FFmpeg build carrying these decoders only.
+
+## Checks
+
+H.261 and H.263 in AVI, H.263 in 3GP and as a bare stream, H.263+ in AVI and Sorenson H.263 in
+FLV: the pictures are those that ffmpeg gives with its code in C, byte for byte (H.263+ and
+3GP were only compared with the previous version of this filter, the same bytes too).
+
+## The library
+
+`lib/` holds libavcodec and libavutil of FFmpeg, configured with `--disable-everything` and the
+decoders `h261`, `h263`, `h263i`, `h263p` and `flv`, without libswscale. `build_thirdparties.sh`,
+in the third-party libraries of the player, gives the whole command.
 
 ## Requirements
 
